@@ -1,0 +1,110 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: python src/get_data.py
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: 1b190248d3cd2662f9751bdfa0b21b5e
+      size: 109
+    - path: src/get_data.py
+      hash: md5
+      md5: 7714975fc80e7613f73461ddf3026d26
+      size: 586
+    outs:
+    - path: data/raw/tips.csv
+      hash: md5
+      md5: b8e189917e1e12e5e34247f90db7834f
+      size: 7943
+  validate_data:
+    cmd: python src/validate_data.py
+    deps:
+    - path: data/raw/tips.csv
+      hash: md5
+      md5: b8e189917e1e12e5e34247f90db7834f
+      size: 7943
+    - path: src/validate_data.py
+      hash: md5
+      md5: 4407f1a46c46e78d120418fd81d817db
+      size: 4561
+    outs:
+    - path: reports/validation
+      hash: md5
+      md5: a64e38fa9c6441297cf69bd68bc92c63.dir
+      size: 2271
+      nfiles: 1
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/tips.csv
+      hash: md5
+      md5: b8e189917e1e12e5e34247f90db7834f
+      size: 7943
+    - path: src/preprocess.py
+      hash: md5
+      md5: 03d81771a2d12a69c9a94beebc115c38
+      size: 390
+    outs:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: be0a9ea5bab4ecf7a37d8cad670dd2b4
+      size: 3365
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: be0a9ea5bab4ecf7a37d8cad670dd2b4
+      size: 3365
+    - path: params.yaml
+      hash: md5
+      md5: 1b190248d3cd2662f9751bdfa0b21b5e
+      size: 109
+    - path: src/train.py
+      hash: md5
+      md5: 4c5e622a1bf6f87c0a6508a13e34ba7f
+      size: 809
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 5bfd6c556debe406a6cfece0979cae83
+      size: 824
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: be0a9ea5bab4ecf7a37d8cad670dd2b4
+      size: 3365
+    - path: models/model.pkl
+      hash: md5
+      md5: 5bfd6c556debe406a6cfece0979cae83
+      size: 824
+    - path: params.yaml
+      hash: md5
+      md5: 1b190248d3cd2662f9751bdfa0b21b5e
+      size: 109
+    - path: src/evaluate.py
+      hash: md5
+      md5: 49a2dba6091d117e9170a4192d648e4e
+      size: 1085
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: b0174a8dbc9efda5e45fde4c304af31c
+      size: 55
+  validate_model:
+    cmd: python src/validate_model.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: 5bfd6c556debe406a6cfece0979cae83
+      size: 824
+    - path: params.yaml
+      hash: md5
+      md5: 1b190248d3cd2662f9751bdfa0b21b5e
+      size: 109
+    - path: src/validate_model.py
+      hash: md5
+      md5: 72156b29ad2f2592cae7862cdc7b2ed4
+      size: 2889
